@@ -1576,6 +1576,12 @@ script?
 
 ## 18. Icons
 
+These three rules say where an icon is earned, that it has a name, and that
+platform concepts use the platform font. Since 6.0.0 the `icons` module
+(`modules/icons.md`, rules `UI-GLYPH-001` to `UI-GLYPH-016`) covers what they
+leave open: which metaphor, drawn in what geometry, checked how. It builds on
+these rules and changes none of them.
+
 ### UI-ICON-001 — Icon-only commands only where posture earns it
 **Level:** SHOULD **Authority:** Tier 2 **Confidence:** HIGH
 **Provenance:** SOURCE RULE
@@ -1919,6 +1925,7 @@ in `modules/<id>.md` and a project opts into them through its profile.
 | Writing | `writing` | `UI-TEXT-` | What a message says and in what order; the words to avoid; voice, case and punctuation; where detail goes; dialog titles and buttons; the same words for the same problem everywhere |
 | Dear ImGui | `imgui` | `UI-IMGUI-` | Which core rules the toolkit can meet, meets in another form, or cannot meet (`N/A (TOOLKIT)`); keyboard navigation, IDs, modals, the frame budget, DPI and fonts, themes, persistence, input dispatch |
 | Command line | `cli` | `UI-CLI-` | Exit codes and streams; help and version; POSIX/GNU option syntax; human and machine output; colour and TTY detection; errors; prompts, secrets and confirmation; responsiveness and interrupts; subcommands, configuration and interface stability. Nearly every rule is a MUST and most are checked automatically by `tools/cli_check.py` |
+| Icons | `icons` | `UI-GLYPH-` | One concept per icon; search the vocabulary before drawing; the conventional metaphor; one geometry system; optical weight; rendering at shipped sizes; themes and contrast; mirroring; clean source geometry; naming |
 
 ### 23.1 The writing oracle
 

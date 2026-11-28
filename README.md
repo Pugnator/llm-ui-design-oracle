@@ -3,7 +3,7 @@
 A rule set for Windows desktop and command-line software that an LLM can
 apply and cite. Every rule says what to do, who says so, and how to test it.
 
-**Version 5.0.0.** 198 active rules, 39 anti-patterns, 21 recorded source
+**Version 6.0.0.** 214 active rules, 43 anti-patterns, 25 recorded source
 conflicts. Licensed [WTFPL](LICENSE). Nothing here is hot-linked: every page a
 rule quotes is archived under `corpus/`, and all 587 quotations are checked by
 a tool that ships with it.
@@ -108,6 +108,7 @@ Enable a module by listing it under `modules` in your profile.
 | `writing` | 15 `UI-TEXT-` | The product shows words. In practice, always |
 | `imgui` | 21 `UI-IMGUI-` | The UI toolkit is Dear ImGui |
 | `cli` | 24 `UI-CLI-` | The product has a command-line surface |
+| `icons` | 16 `UI-GLYPH-` | The product draws icons of its own, or picks them from a set |
 | `ocr` | 5 `UI-OCR-` | The product recognises text in images |
 
 Two need a word of warning.
@@ -250,13 +251,13 @@ Stated so that the silence is not mistaken for an oversight.
 | `UI_ORACLE.md` | 81 core rules, plus Appendix A (source digest) | Core |
 | `UX_WRITING_ORACLE.md` | 29 rules for every user-visible string; anti-patterns of generated text | Core |
 | `ERROR_MESSAGE_ORACLE.md` | 23 rules: whether to report a condition, its severity, surface and five layers | Core |
-| `modules/*.md` | `writing`, `imgui`, `cli`, `ocr` | Core |
+| `modules/*.md` | `writing`, `imgui`, `cli`, `icons`, `ocr` | Core |
 | `UI_REVIEW_CHECKLIST.md` | The UI review form | Core |
 | `UI_COPY_REVIEW_CHECKLIST.md` | The copy procedure, review form and calibration strings | Core |
 | `TERMINOLOGY.md` | Controlled vocabulary. Part 1 general, **Part 2 yours** | Part 2 |
 | `UI_ORACLE_CONTRACT.md` | Versioning, ID stability, namespaces, derogations, conformance | Core |
-| `UI_ANTIPATTERNS.md` | 39 anti-patterns, each with the condition that makes it harmful | Core |
-| `UI_CONFLICTS.md` | 21 places the sources disagree, and how each was resolved | Core |
+| `UI_ANTIPATTERNS.md` | 43 anti-patterns, each with the condition that makes it harmful | Core |
+| `UI_CONFLICTS.md` | 25 places the sources disagree, and how each was resolved | Core |
 | `UI_EVIDENCE.md`, `UX_COPY_EVIDENCE.md` | What the sources say, before any rule was written | Core |
 | `UI_SOURCE_MATRIX.md` | Every source, its date, its authority, its limits, and the gaps | Core |
 | `UI_RESEARCH_GAPS.md` | Resolved and open research questions | Core |

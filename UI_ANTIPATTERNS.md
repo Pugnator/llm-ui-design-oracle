@@ -573,3 +573,100 @@ are not restated here, because a pattern described in two places drifts.
 
 A review sweeps them from `UI_COPY_REVIEW_CHECKLIST.md` §9, not from this
 file.
+
+---
+
+## AP-40 — The private metaphor
+
+**Looks like** A picture that makes sense to the person who drew it, usually
+with a comment nearby explaining what it is. A lightning bolt for "run"; a
+dotted square for "select region"; a hand-drawn object from the domain.
+
+**Fine when** The concept has no convention anywhere, the object drawn is one
+the user handles, and the icon carries a label or sits on a sovereign surface
+where it will be learned (`UI-ICON-001`).
+
+**Harmful when** A conventional icon for the concept exists and was not
+looked for, or the picture needs its tooltip to be understood on a surface
+the user visits rarely. `MS-ICONS`: "don't use an icon if its meaning isn't
+clear". `APPLE-HIG`: icons work best with "familiar visual metaphors that
+are directly related to the actions they initiate". The cost is a small tax
+on every use, paid by everyone but the author.
+
+**Decided by** `MS-ICONS` Icons in Windows apps (Know when to use icons);
+`APPLE-HIG` Icons (Best practices); `WIN7-ICONS` Icons (Step 1); `IBM-IDL`
+Contribute.
+
+**Rules** `UI-GLYPH-002`, `UI-GLYPH-003`, core `UI-ICON-001`, `UI-ICON-003`.
+
+---
+
+## AP-41 — The borrowed alarm
+
+**Looks like** A warning triangle, error cross, information "i" or question
+mark on a toolbar button, a tab or a menu item — standing for a feature
+(diagnostics, validation, a log) rather than for a condition.
+
+**Fine when** The glyph is reporting that condition, now: there is a warning,
+and this is where it is.
+
+**Harmful when** It is the permanent face of a command. `WIN7-ICONS`
+Standard Icons: the warning icon means "a condition that might cause a
+problem in the future", and using it elsewhere "makes using a program feel
+like a hazardous activity, and it detracts from truly significant issues".
+The product has then spent its alarm on a doorway, and has nothing left to
+say when the alarm is real.
+
+**Decided by** `WIN7-ICONS` Standard Icons (Design concepts; Avoid
+overwarning; Question mark icons); `MS-ICONS` ("don't mix metaphors").
+
+**Rules** `UI-GLYPH-004`, core `UI-GLOBAL-003`; `UI-TEXT-005` where the
+`writing` module is enabled.
+
+---
+
+## AP-42 — The shrunken drawing
+
+**Looks like** An icon that is right at the size it was designed at and a
+smudge at the size it ships at: eight gear teeth that close into a disc,
+a two-pixel gap that fills in, a detail one pixel across.
+
+**Fine when** The lost detail was decoration and the icon is still told
+apart from its neighbours without it.
+
+**Harmful when** The lost detail was the one that made it this icon and not
+that one. `WIN7-ICONS`: "the details in an icon of this size must clearly
+show the key point of the icon"; "simply scaling down … does not work".
+`LUCIDE`: "view the icon at its intended size and blur it. Areas that turn
+dark may have too much detail."
+
+**Decided by** `WIN7-ICONS` Icons (Level of detail); `LUCIDE` Design language
+§8, §11; `MS-ICONS` (Minimal); `UI_CONFLICTS.md` C23.
+
+**Rules** `UI-GLYPH-010`, `UI-GLYPH-011`.
+
+---
+
+## AP-43 — The mixed set
+
+**Looks like** A row in which some icons are outlines and some are solid,
+some have round ends and some square, one is from another library, or one is
+visibly heavier than the rest.
+
+**Fine when** The difference is a state and is used as one throughout —
+`FLUENT2-ICON`: filled icons "for highlighting selected states" — or the
+solid shapes are a convention of their own, as transport controls are.
+
+**Harmful when** It is nobody's decision. `APPLE-HIG`: "whether you use only
+custom icons or mix custom and system-provided ones, all interface icons in
+your app need to use a consistent size, level of detail, stroke thickness (or
+weight), and perspective". `IBM-IDL`: inconsistent weights "feel unbalanced
+and look like a mistake". A mixed row makes the heavy icon look important
+and the borrowed one look foreign, and neither was meant.
+
+**Decided by** `APPLE-HIG` Icons (Best practices); `IBM-IDL` UI icons ›
+Design (Strokes); `LUCIDE` Design language §9; `WIN7-ICONS` Icons (Toolbars);
+`UI_CONFLICTS.md` C22, C24.
+
+**Rules** `UI-GLYPH-005`, `UI-GLYPH-008`.
+

@@ -136,6 +136,40 @@ names a Material-specific surface.
 *Strategic Writing for UX*; Metts and Welfle, *Writing Is Designing*; Yifrah,
 *Microcopy* — are not in `docs/` and were not obtained. Nothing is attributed
 to them.
+## Icon sources — module `icons`
+
+Added for 6.0.0. Fetched and read on 2026-10-04. Two groups, because the
+licences differ.
+
+**Archived** under `corpus/icons/`, each file headed with URL, fetch date and
+licence. `Verified` means the archived text was read in full — except the
+glyph table of the Segoe Fluent Icons page, which was searched, not read
+line by line.
+
+| ID | Source | Recorded version/date and verification | Tier | Strong on | Limit |
+|---|---|---|---|---|---|
+| `MS-ICONS` | Windows apps — [Iconography in Windows](https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/iconography), [Icons in Windows apps](https://learn.microsoft.com/en-us/windows/apps/design/style/icons), [Segoe Fluent Icons font](https://learn.microsoft.com/en-us/windows/apps/design/style/segoe-fluent-icons-font). CC BY 4.0 | `ms.date` 2024-07-24, 2025-11-21, 2026-02-19; three pages | 1 | When to use an icon; the platform vocabulary; recommended sizes; base and modifier; mirrored forms | Publishes almost nothing of how its glyphs are constructed beyond "1 epx monoline"; the App icons pages were not read |
+| `MS-CONTRAST` | [Contrast themes](https://learn.microsoft.com/en-us/windows/apps/design/accessibility/high-contrast-themes). CC BY 4.0 | `ms.date` 2026-03-17 | 1 | System colour pairs and their meanings; hard-coded colour as the failure | XAML-specific mechanics; no ratio for a non-text element |
+| `MS-RTL` | [Adjust layout and fonts, and support RTL](https://learn.microsoft.com/en-us/windows/apps/design/globalizing/adjust-layout-and-fonts--and-support-rtl). CC BY 4.0 | `ms.date` 2018-05-11 | 1 | The two mirroring mechanisms | Says how to mirror, not what to mirror |
+| `WIN7-ICONS` | Win32 UX Guide — [Icons](https://learn.microsoft.com/en-us/windows/win32/uxguide/vis-icons), [Standard Icons](https://learn.microsoft.com/en-us/windows/win32/uxguide/vis-std-icons). CC BY 4.0 | Each self-identifies as Windows 7 guidance; `ms.date` 2020-10-20; both read | 3 | Level of detail at 16×16; toolbar balance; the dpi scale table; the meaning of the four standard icons | `STILL_VALID_INTERACTION_PRINCIPLE` for those; `VISUALLY_OBSOLETE` for perspective, lighting, shadows, gradients, bit depths and the .ico production steps, none of which the module uses |
+| `LUCIDE` | [Lucide](https://lucide.dev/) contributor documentation — *design language*, *icon design specification*, *naming conventions*, *SVG conventions*, *metadata conventions*, *tag guide*. ISC | Repository `main` on 2026-10-04, no version; six pages read | 2 | The most complete construction system read, with requirement levels; the only naming and metadata rules | One set's house style; web-first; its numbers are its own |
+| `CARBON` | [Carbon Design System](https://carbondesignsystem.com/elements/icons/usage/) — Icons › Usage, › Code. Apache-2.0 | Repository `main` on 2026-10-04; two pages read | 2 | Sizes; one colour; 4.5:1 for an icon; decorative-by-default accessibility | Short; defers construction to IBM Design Language |
+
+**Read, not archived.** No reuse licence was found for these pages, so the
+text is not reproduced; each rule that uses them quotes a sentence or two
+and names the section. They can change under the citation.
+
+| ID | Source | Recorded version/date and verification | Tier | Strong on | Limit |
+|---|---|---|---|---|---|
+| `FLUENT2-ICON` | [Fluent 2 — Iconography](https://fluent2.microsoft.design/iconography) | Read 2026-10-04; no date on the page | 1 | Naming by shape; modifiers; one colour; the interaction size floor | Brief; cross-platform, so not specific to Windows desktop |
+| `IBM-IDL` | IBM Design Language — UI icons › [Design](https://www.ibm.com/design/language/iconography/ui-icons/design/), [Usage](https://www.ibm.com/design/language/iconography/ui-icons/usage/), [Contribute](https://www.ibm.com/design/language/iconography/ui-icons/contribute/) | Read 2026-10-04; three pages. A *Production* page at the same level returns 404; production guidance now sits under Contribute | 2 | Grid, padding, key shapes, strokes, corners, angles; the per-size table; optical centring; production-readiness | One set's house style, tied to IBM Plex; figures carry much of the meaning and were not seen |
+| `APPLE-HIG` | Apple Human Interface Guidelines — [Icons](https://developer.apple.com/design/human-interface-guidelines/icons), [SF Symbols](https://developer.apple.com/design/human-interface-guidelines/sf-symbols), [Right to left](https://developer.apple.com/design/human-interface-guidelines/right-to-left) | Read 2026-10-04; change logs show 2025-06-09, 2025-07-28 | 2 | Optical alignment; which icons mirror in a right-to-left layout | Another platform. Not authority for Windows appearance; used only where no Windows source read goes as deep |
+
+**Named in the brief, not read.** Material Design — icon keylines
+(`m3.material.io/styles/icons`, `m2.material.io/design/iconography`). Both
+are scripted pages that returned an empty body on 2026-10-04, as did the
+Wayback Machine's copy. No rule cites Material. `IBM-IDL`'s key shapes cover
+the same idea and were read.
 
 ## Legacy Windows source
 
@@ -165,8 +199,11 @@ appearance.
    beyond those pages remain traceable to URLs only.
 2. No verified WinUI control behavior, multi-window API guidance, focus-visual
    specification, high-contrast behavior, or screen-reader test procedure.
-3. No verified spacing scale, pointer/touch target minimum, corner radii,
-   material/elevation values, motion durations, or non-text contrast ratio.
+3. No verified spacing scale, pointer target minimum, corner radii,
+   material/elevation values, motion durations, or non-text contrast ratio
+   **on platform authority**. `CARBON` gives 44 pixels for a touch target and
+   4.5:1 for an icon; the second is used in `UI-GLYPH-012` as a SHOULD and
+   attributed, the first is not used.
 4. No source read gives a single length ceiling for a dialog. Win32 gives
    one sentence for the main instruction and three for the supplement;
    GOV.UK gives 25 words a sentence and 5 sentences a paragraph for web
@@ -209,3 +246,12 @@ appearance.
     produce them disproportionately is this project's observation.
 15. **Apple, Material and Android** could not be obtained in any static form
     (above). Their absence is a gap in coverage, not a judgement.
+16. No source read says how many neighbouring icons a new one should be
+   compared against for optical weight. `LUCIDE` names two reference shapes;
+   `WIN7-ICONS` says "the family". `UI-GLYPH-008` gives no number.
+17. Material Design's keyline shapes were not read (see "Icon sources"). The
+    module's key-shape material is `IBM-IDL`'s alone, and `IBM-IDL`'s
+    figures — which carry the actual shapes — are not in the corpus.
+18. No source read gives a pixel-level construction for Segoe Fluent Icons.
+    A project that draws custom icons to sit beside it has "1 epx monoline"
+    and its eyes.

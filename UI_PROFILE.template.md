@@ -15,7 +15,7 @@ Delete the guidance in *italics* as you go.
 | Project | `<name>` |
 | Oracle core version | `<from VERSION, e.g. 4.0.0>` |
 | Profile version | `<your own, starts at 1.0.0>` |
-| Modules enabled | `<any of ocr, writing, imgui, cli — or none>` |
+| Modules enabled | `<any of ocr, writing, imgui, cli, icons — or none>` |
 | Conformance level | `Adopting` / `Core` / `Full` / `Accessibility-only` — add `(toolkit-limited)` when a module reports N/A (TOOLKIT), contract §6 |
 | Last checklist run | `<date, or never>` |
 | Rule prefix | `<2–3 letters, e.g. KL->` |
@@ -81,6 +81,9 @@ state that the core default applies.*
 | `UX-TEXT-014` | Project copy budgets, if tighter than the sourced ceilings | `<or "oracle defaults">` |
 | `UX-TEXT-017` | The controlled vocabulary | `TERMINOLOGY.md` Part 2 |
 | `UX-ERR-023` | The product's debugging surface, if any | `<verbose mode, diagnostics pane, log viewer>` |
+| `UI-GLYPH-002` | *Module `icons` only.* The icon vocabulary, in search order | `<platform set; secondary set or "none"; where the project's own icons live>` |
+| `UI-GLYPH-005` | *Module `icons` only.* The one geometry system custom icons are drawn in | `<canvas, padding, stroke, caps and joins, corner radius>` |
+| `UI-GLYPH-010` | *Module `icons` only.* The sizes icons ship at | `<sizes, or "16, 20, 24, 32">` |
 | `UI-COLOR-005` | Where semantic colour roles are defined | `<path>` |
 | `UI-TYPO-007` | Font families, incl. per-script | `<fonts>` |
 | `UI-ARCH-002` | Where workspace state is persisted | `<path or mechanism>` |
@@ -88,6 +91,15 @@ state that the core default applies.*
 | `UI-IMGUI-015` (module `imgui`) | Per-user settings path; default docking layout | `<path; ini or DockBuilder>` |
 | `UI-CLI-019` (module `cli`) | Configuration file locations and precedence | `<paths>` |
 | `UI-CLI-024` (module `cli`) | The `cli_check` config file, required by contract §6 | `<path to the JSON config>` |
+
+### Icon registry *(module `icons` only)*
+
+*One row per icon the product draws or borrows. An icon missing from this
+table cannot be reviewed.*
+
+| Name — what it shows | Meaning — one sentence; action, object or state | Origin — vocabulary, or *custom* and what was searched | Direction — *none*, *mirrors*, *fixed* | Search words |
+|---|---|---|---|---|
+| | | | | |
 
 ---
 

@@ -95,6 +95,7 @@ So that two projects can extend the oracle without colliding.
 | `UI-CLI-` | Module `cli` | Command-line programs: streams, exit codes, help, flags, prompts, signals, configuration |
 | `UX-TEXT-` | `UX_WRITING_ORACLE.md` | Every user-visible string: register, concision, perspective, per-surface rules |
 | `UX-ERR-` | `ERROR_MESSAGE_ORACLE.md` | Whether a condition is reported, its class, surface, layers and diagnostics |
+| `UI-GLYPH-` | Module `icons` | Interface icons: meaning, vocabulary search, construction, verification, naming. `UI-ICON-` remains core |
 | `AP-` | Core anti-patterns | — |
 | `<PROJECT>-` e.g. `KL-` | The adopting project | Project conventions, in the profile |
 

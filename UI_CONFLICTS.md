@@ -716,3 +716,126 @@ at any register: warmth never licenses padding, narration or blame.
 decision, not an evidentiary one.
 
 ---
+
+## C22 — Three complete geometry systems, and no two share a number
+
+**Positions**
+
+- **Tier 2, `LUCIDE` specification:** a "24 × 24-pixel canvas", strokes
+  "2 pixels wide", "round line joins", "round line caps", at least 1 pixel
+  from the edge, a 2-pixel radius on elements of 8 pixels or more.
+- **Tier 2, `IBM-IDL` Design and Usage:** a "grid of 32px x 32px … scaled
+  down linearly", "2px padding", "a 2px stroke", "square caps", "rounded
+  exteriors with 90° interiors", a 2-pixel radius raised "by a multiple of
+  two".
+- **Tier 1, `MS-ICONS`:** "a monoline style … a single stroke of 1 epx", on
+  a square-em footprint. Nothing more of the construction is published.
+
+**Cause of the difference**
+
+Each is the house style of one set, tuned to the typeface it sits beside —
+`IBM-IDL` says so outright: its icons "create a meaningful bond with our
+typeface". None claims to be the right numbers for anyone else.
+
+**Resolution**
+
+`UI-GLYPH-005` requires that a project have exactly one system and declare
+it, and binds none. Every source agrees on that half: `APPLE-HIG` — "a
+consistent size, level of detail, stroke thickness (or weight), and
+perspective"; `IBM-IDL` — no "mix of different stroke weights". The choice
+follows from the vocabulary named under `UI-GLYPH-002`, because custom icons
+are seen beside it.
+
+**Confidence** HIGH that one system is required; none is claimed for any
+particular set of numbers.
+
+---
+
+## C23 — "Scale it linearly" vs. "scaling down does not work"
+
+**Positions**
+
+- **Tier 2, `IBM-IDL` Design:** icons are "drawn on a pixel-based grid of
+  32px x 32px and scaled down linearly to different sizes". The usage table
+  gives the result: stroke 2, 1.5, 1.25 and 1 pixel at 32, 24, 20 and 16.
+- **Tier 3, `WIN7-ICONS`:** "simply scaling down from the 256x256 size does
+  not work. All sizes need relevant level of detail; the smaller the icon the
+  more you need to exaggerate the defining details."
+- **Tier 1, `FLUENT2-ICON`:** "use icons at specific sizes, instead of
+  scaling them, to create pixel-perfect results" — said of product icons.
+
+**Cause of the difference**
+
+What is being scaled. `IBM-IDL` scales a monoline glyph by a factor of two
+between sizes that were chosen so the stroke lands on a pixel at 32 and 16.
+`WIN7-ICONS` and `FLUENT2-ICON` are describing detailed, rendered icons
+reduced by a factor of sixteen. A stroke of 1.25 pixels at 20 is exactly the
+soft edge the other two warn about, and `IBM-IDL`'s own table shows it.
+
+**Resolution**
+
+The module does not prescribe a method. `UI-GLYPH-010` requires the render at
+every shipped size and `UI-GLYPH-011` rejects on what is lost at the
+smallest. Linear scaling that passes both is fine; redrawing is what a
+failure calls for.
+
+**Confidence** HIGH. The sources are talking about different kinds of icon.
+
+---
+
+## C24 — "Expand every stroke" vs. "never use a fill"
+
+**Positions**
+
+- **Tier 2, `IBM-IDL` Contribute:** "all strokes must be expanded and contain
+  full pixel values"; "all possible shapes and paths should be combined".
+  `CARBON` Code: icons are "styled by the `fill` property".
+- **Tier 2, `LUCIDE` SVG conventions:** `fill="none"`,
+  `stroke="currentColor"`; "do not use transforms, filters, fills, or
+  explicit stroke colors".
+
+**Cause of the difference**
+
+Two delivery formats. An outlined icon renders identically in anything that
+can fill a path; a stroked one stays editable and lets the stroke width be
+changed where it is used. Each follows from the rest of its system.
+
+**Resolution**
+
+`UI-GLYPH-015` requires the source to be free of everything that does not
+draw the icon, which both demand, and leaves stroke-or-outline to the system
+declared under `UI-GLYPH-005`. Mixing the two in one set is the finding.
+
+**Confidence** HIGH.
+
+---
+
+## C25 — Which corner a modifier goes in
+
+**Positions**
+
+- **Tier 1, `MS-ICONS`:** "modifier elements should be placed in one of the
+  bottom quadrants of the icon footprint".
+- **Tier 1, `FLUENT2-ICON`:** modifiers "should always be placed in the
+  bottom right corner".
+- **Tier 3, `WIN7-ICONS`:** "annotations go in bottom-right corner";
+  "overlays go in bottom-left corner".
+- **Tier 2, `APPLE-HIG` Right to left:** a badge may need to move when the
+  layout mirrors, to keep the icon balanced.
+
+**Cause of the difference**
+
+Small. Two Microsoft pages of different dates, one stating the general case
+and one the house choice; a legacy page distinguishing two kinds of mark;
+and a right-to-left consideration none of the others raises.
+
+**Resolution**
+
+`UI-GLYPH-009`: one bottom corner, the same one throughout a product, one
+modifier per icon. Bottom-right is the conventional choice on Windows and a
+project that has no reason to differ should take it.
+
+**Confidence** HIGH for "bottom, and consistent"; the specific corner is a
+project choice.
+
+---
