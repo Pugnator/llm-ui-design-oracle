@@ -15,7 +15,7 @@ Delete the guidance in *italics* as you go.
 | Project | `<name>` |
 | Oracle core version | `<from VERSION, e.g. 1.0.0>` |
 | Profile version | `<your own, starts at 1.0.0>` |
-| Modules enabled | `<ocr, or none>` |
+| Modules enabled | `<ocr, writing, icons — or none>` |
 | Conformance level | `Adopting` / `Core` / `Full` / `Accessibility-only` |
 | Last checklist run | `<date, or never>` |
 | Rule prefix | `<2–3 letters, e.g. KL->` |
@@ -76,10 +76,22 @@ state that the core default applies.*
 | Core rule | Needs | This project |
 |---|---|---|
 | `UI-ERR-001` | A writing standard for on-screen text | `<path, or "core rule as written">` |
+| `UI-GLYPH-002` | *Module `icons` only.* The icon vocabulary, in search order | `<platform set; secondary set or "none"; where the project's own icons live>` |
+| `UI-GLYPH-005` | *Module `icons` only.* The one geometry system custom icons are drawn in | `<canvas, padding, stroke, caps and joins, corner radius>` |
+| `UI-GLYPH-010` | *Module `icons` only.* The sizes icons ship at | `<sizes, or "16, 20, 24, 32">` |
 | `UI-COLOR-005` | Where semantic colour roles are defined | `<path>` |
 | `UI-TYPO-007` | Font families, incl. per-script | `<fonts>` |
 | `UI-ARCH-002` | Where workspace state is persisted | `<path or mechanism>` |
 | `UI-EXP-003` | Undo scope | `<what is undoable>` |
+
+### Icon registry *(module `icons` only)*
+
+*One row per icon the product draws or borrows. An icon missing from this
+table cannot be reviewed.*
+
+| Name — what it shows | Meaning — one sentence; action, object or state | Origin — vocabulary, or *custom* and what was searched | Direction — *none*, *mirrors*, *fixed* | Search words |
+|---|---|---|---|---|
+| | | | | |
 
 ---
 

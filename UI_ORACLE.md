@@ -1531,6 +1531,12 @@ script?
 
 ## 18. Icons
 
+These three rules say where an icon is earned, that it has a name, and that
+platform concepts use the platform font. Since 4.0.0 the `icons` module
+(`modules/icons.md`, rules `UI-GLYPH-001` to `UI-GLYPH-016`) covers what they
+leave open: which metaphor, drawn in what geometry, checked how. It builds on
+these rules and changes none of them.
+
 ### UI-ICON-001 — Icon-only commands only where posture earns it
 **Level:** SHOULD **Authority:** Tier 2 **Confidence:** HIGH
 **Provenance:** SOURCE RULE
@@ -1868,6 +1874,7 @@ project opts into them through its profile.
 |---|---|---|---|
 | OCR and text recognition | `ocr` | `UI-OCR-` | Correspondence between image, region, recognised text, token and lookup; correction workflows; confidence display |
 | Writing | `writing` | `UI-TEXT-` | What a message says and in what order; the words to avoid; voice, case and punctuation; where detail goes; dialog titles and buttons; the same words for the same problem everywhere |
+| Icons | `icons` | `UI-GLYPH-` | One concept per icon; search the vocabulary before drawing; the conventional metaphor; one geometry system; optical weight; rendering at shipped sizes; themes and contrast; mirroring; clean source geometry; naming |
 
 A module MUST NOT weaken a core rule. It MAY add rules, and MAY make a core
 SHOULD into a MUST for its domain — tightening is always allowed, loosening

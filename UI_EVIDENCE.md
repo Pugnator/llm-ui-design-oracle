@@ -366,6 +366,80 @@ retained for what a sentence says, not for how a Windows 7 dialog looked.
 `UI-TEXT-001` … `UI-TEXT-015` (module `writing`); `UI-ERR-001` gains a
 binding. Confidence: HIGH throughout except `UI-TEXT-010`'s derived clause.
 
+## Question: How is an icon chosen, drawn and checked?
+
+Added for 4.0.0 with the `icons` module. The evidence is the archived corpus
+under `corpus/icons/` for the sources whose licence permits archiving, and
+the pages named in `UI_SOURCE_MATRIX.md` for those that do not; locations are
+section headings of the pages read.
+
+### Local evidence
+
+- `MS-ICONS` Icons in Windows apps, "Know when to use icons": use one "if
+  it's easy for the user to understand what the icon means and it's simple
+  enough to be clear at small sizes"; not "if its meaning isn't clear, or if
+  making it clear requires a complex shape". Opening: good icons "don't mix
+  metaphors". "FontIcon and SymbolIcon": "more than 1,000 icons".
+- `MS-ICONS` Iconography in Windows, "System icons": "a single stroke of
+  1 epx"; minimal, harmonious, evolved. "Modifiers": base fills the
+  footprint, modifier in "one of the bottom quadrants". "Localization".
+- `MS-ICONS` Segoe Fluent Icons font: "use these specific sizes: 16, 20, 24,
+  32, 40, 48, and 64"; "mirrored forms available"; the glyph list, 1,533
+  named entries on the day it was fetched.
+- `MS-CONTRAST` "Contrast colors": the eight system colours, their pairs and
+  what each is for. "Best practices": test all four themes; do not hard-code;
+  gray text for disabled content only.
+- `MS-RTL` "Mirroring images": `FlowDirection`, and the `layoutdir-rtl`
+  qualifier for an image only partly flipped.
+- `WIN7-ICONS` Icons, "Perspective": toolbar icons "always front-facing".
+  "Size requirements": toolbar icons 16, 24, 32; the dpi table. "Level of
+  detail". "Annotations and overlays". "Step 1: Conceptualize": established
+  concepts; "avoid using letters, words, hands, or faces". "Step 6:
+  Evaluate": "look at all sizes"; the family together; in context.
+  "Toolbars": optical balance.
+- `WIN7-ICONS` Standard Icons: what the four icons mean; "message type vs.
+  severity"; "avoid overwarning"; "question mark icons".
+- `LUCIDE` Design language §1–§14 and the specification, which restates each
+  as a must or a should. Naming conventions §1–§9. SVG conventions: allowed
+  elements, the prohibitions, the checklist. Metadata conventions: use
+  cases, tags, aliases. Tag guide.
+- `CARBON` Icons › Usage: sizes 16, 20, 24, 32; touch target 44; "always a
+  solid, monochromatic color … (4.5:1)"; centre-aligned with text.
+  › Code: sizes; decorative by default, `aria-label` to announce.
+
+### Read, not archived
+
+- `FLUENT2-ICON`: system-icon themes; "12 pixel icons … generally too small
+  for interactions"; "named for the shape or object they represent";
+  modifiers bottom right; one solid colour; localisation.
+- `IBM-IDL` UI icons › Design: base grid, padding, key shapes, strokes,
+  perspective, corners, angles. › Usage: the size table; alignment;
+  clearance; colour. › Contribute: uniqueness; the production list.
+- `APPLE-HIG` Icons: best practices; the standard-icon table. SF Symbols:
+  design variants; custom symbols. Right to left: controls; images;
+  interface icons.
+
+### Not read
+
+- Material Design, icon keylines. The page is scripted and returned no text
+  live or from the Wayback Machine on 2026-10-04. Not cited anywhere.
+
+### Interpretation
+
+The sources split cleanly in two. On **what an icon is for** — one concept,
+a familiar metaphor, clear at small size, consistent with its neighbours —
+they agree to the point of repeating one another. On **the numbers** — canvas,
+stroke, caps, radii — no two agree, and none claims its numbers for anyone
+else (C16). So the module requires the first as rules and the second as a
+declaration. The remaining disagreements are about method (C17), file format
+(C18) and one corner (C19).
+
+### Oracle rules
+
+`UI-GLYPH-001` … `UI-GLYPH-016` (module `icons`). Confidence: HIGH throughout
+except `UI-GLYPH-013`, which rests on another platform's guide for its
+judgement. `UI-GLYPH-001`'s written sentence is derived and marked.
+
 ## Question: Which current Windows claims can the books verify?
 
 The books can corroborate interaction principles—keyboard access, visible
@@ -375,8 +449,11 @@ remain `PLATFORM REQUIREMENT` claims sourced only to the non-local Tier 1 pages
 in `UI_SOURCE_MATRIX.md`. They must be rechecked if exact current behavior is
 material to implementation.
 
-No local source supports numeric spacing, target size, corner radius, animation
-duration or non-text contrast requirements. The oracle intentionally has none.
+No local source supports numeric spacing, target size, corner radius or
+animation duration requirements for controls. The oracle intentionally has
+none. Since 4.0.0 one non-text contrast figure is in the corpus: `CARBON`
+gives 4.5:1 for an icon. It is a design system's number, not the platform's,
+and appears only in `UI-GLYPH-012`, as a SHOULD attributed to its source.
 
 ## Rule verification ledger
 
@@ -412,6 +489,27 @@ a claim that every rule is direct: derived rules remain visibly derived.
 | UI-TEXT-013 | VERIFIED | `GOVUK-DS` error summary and message must match; `WIN7-TEXT` and `MS-STYLE` one term per concept |
 | UI-TEXT-014 | VERIFIED | `MS-STYLE` verb table; place-before-action from `MS-STYLE` and `WIN7-TEXT` |
 | UI-TEXT-015 | VERIFIED | `CLIG` say what changed; `WIN7-TEXT` Notifications on not announcing success |
+
+### Module `icons` (4.0.0)
+
+| Rule | Verification | Evidence note |
+|---|---|---|
+| UI-GLYPH-001 | VERIFIED WITH QUALIFICATION | Single concept is `APPLE-HIG` and `MS-ICONS` directly; the one-sentence record is DERIVED from `WIN7-ICONS`' "function and meaning for each" |
+| UI-GLYPH-002 | VERIFIED | `IBM-IDL` "search the library"; `MS-ICONS` system icons as the common way; `LUCIDE` reuse |
+| UI-GLYPH-003 | VERIFIED | `APPLE-HIG` familiar metaphors; `WIN7-ICONS` established concepts; `MS-ICONS` "easily understood" |
+| UI-GLYPH-004 | VERIFIED | `MS-ICONS` "don't mix metaphors"; `WIN7-ICONS` Standard Icons fixes the four meanings and the cost of borrowing them |
+| UI-GLYPH-005 | VERIFIED WITH QUALIFICATION | Consistency is `APPLE-HIG`, `IBM-IDL`, `LUCIDE` directly; no numbers are bound, by C16 |
+| UI-GLYPH-006 | VERIFIED | `IBM-IDL` perspective; `WIN7-ICONS` toolbar icons front-facing; `CARBON`, `FLUENT2-ICON`, `LUCIDE` one colour |
+| UI-GLYPH-007 | VERIFIED | `LUCIDE` §13 with its own limit; `IBM-IDL` base grid and angles |
+| UI-GLYPH-008 | VERIFIED | `LUCIDE` blur test and reference shapes; `IBM-IDL` weight and optical centre; `WIN7-ICONS` toolbar balance; `APPLE-HIG` optical alignment. No neighbour count in any source |
+| UI-GLYPH-009 | VERIFIED WITH QUALIFICATION | `MS-ICONS`, `FLUENT2-ICON`, `WIN7-ICONS`, `LUCIDE`; corner resolved by C19; the slash reading is `APPLE-HIG` SF Symbols |
+| UI-GLYPH-010 | VERIFIED | Sizes verbatim from `MS-ICONS` and `CARBON`; scaling table from `WIN7-ICONS` |
+| UI-GLYPH-011 | VERIFIED | `WIN7-ICONS` level of detail; `LUCIDE` spacing and density; `MS-ICONS`; `FLUENT2-ICON` 12-pixel floor |
+| UI-GLYPH-012 | VERIFIED WITH QUALIFICATION | Theme roles from `MS-CONTRAST`; 4.5:1 is `CARBON`/`IBM-IDL` only and is a SHOULD; state redundancy is core `UI-COLOR-003` |
+| UI-GLYPH-013 | VERIFIED WITH QUALIFICATION | Which icons mirror is `APPLE-HIG` only — another platform; mechanism confirmed by `MS-ICONS` and `MS-RTL`. MEDIUM |
+| UI-GLYPH-014 | VERIFIED | `WIN7-ICONS` "letters, words, hands, or faces"; `APPLE-HIG`; `MS-ICONS` and `FLUENT2-ICON` localisation |
+| UI-GLYPH-015 | VERIFIED WITH QUALIFICATION | `LUCIDE` SVG conventions; `IBM-IDL` production list; stroke-or-outline left to the system by C18 |
+| UI-GLYPH-016 | VERIFIED | `FLUENT2-ICON` "shield, not security"; `LUCIDE` naming and metadata |
 
 ### Core rules
 

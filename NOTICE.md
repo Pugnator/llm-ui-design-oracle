@@ -51,6 +51,33 @@ licence. They are:
   Reproduced whole, attributed. CC BY-SA's share-alike term applies to that
   file; it does not extend to the original text of this repository.
 
+## Archived icon guidance (`corpus/icons/`)
+
+The `icons` module was built from seven bodies of guidance. Fifteen pages
+are archived, each headed with its URL, fetch date and licence:
+
+- **Microsoft Learn** — three Windows-apps iconography pages, *Contrast
+  themes*, *Adjust layout and fonts, and support RTL*, and two Win32 UX Guide
+  pages — documentation content under CC BY 4.0, attributed by URL. YAML
+  front matter folded into the header; text unaltered. The Segoe Fluent
+  Icons page's table refers to glyph images by path; **the images and the
+  font are not included**.
+- **Lucide** contributor documentation, six pages —
+  [ISC](https://github.com/lucide-icons/lucide/blob/main/LICENSE), copyright
+  Lucide Icons and Contributors, with portions derived from Feather under
+  MIT. Vue `<script setup>` blocks (page code that imports icon data) were
+  removed; the guidance text is unaltered. No Lucide icon is included.
+- **Carbon Design System** website, two pages —
+  [Apache-2.0](https://github.com/carbon-design-system/carbon-website/blob/main/LICENSE).
+  Front matter folded into the header; text unaltered.
+
+Three further sources were **read and deliberately not archived**, because
+no licence permitting redistribution was found: Microsoft's Fluent 2
+iconography page, three IBM Design Language pages, and three pages of
+Apple's Human Interface Guidelines. The module quotes short passages from
+each for commentary, attributed by source and section, and
+`UI_SOURCE_MATRIX.md` gives the URLs.
+
 ## Books
 
 Three books inform the interaction-design rules:

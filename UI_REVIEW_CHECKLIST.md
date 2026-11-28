@@ -160,6 +160,30 @@ Cheap to check, and they catch problems the specific sections assume away.
 | 9.7 | Is accent reserved for important or interactive elements? | `UI-COLOR-004` |
 | 9.8 | Are semantic colours defined as roles, not literals? | `UI-COLOR-005` |
 
+## 9b. Icons (module `icons` — only when the profile opts in)
+
+Work from the profile's icon registry and a screenshot of each icon surface
+at its real size. An icon missing from the registry cannot be reviewed.
+
+| # | Question | Rule |
+|---|---|---|
+| 9b.1 | Does every icon have a one-sentence meaning that names an action, an object or a state — and no "and"? | `UI-GLYPH-001` |
+| 9b.2 | For each custom icon: what was searched for in the declared vocabulary, and is it still absent? | `UI-GLYPH-002`, `UI-ICON-003` |
+| 9b.3 | Unlabelled, what does someone who uses similar software say each icon does? | `UI-GLYPH-003` |
+| 9b.4 | Does one picture carry two meanings? Is an error, warning, information or help glyph used for a command or object? | `UI-GLYPH-004` |
+| 9b.5 | Is the geometry system declared? Is the stroke the same in every custom icon? | `UI-GLYPH-005` |
+| 9b.6 | Flat, front-facing, one colour supplied by the application? | `UI-GLYPH-006` |
+| 9b.7 | At the shipped size, which coordinates are off the pixel grid, and why? | `UI-GLYPH-007` |
+| 9b.8 | Blur the row. Is one icon darker, bigger or off-centre? | `UI-GLYPH-008` |
+| 9b.9 | Is each variant its base plus one modifier, in the same corner? Is a slash on an action? | `UI-GLYPH-009` |
+| 9b.10 | Is there a render at every shipped size, including what 125% and 150% scaling produce? | `UI-GLYPH-010` |
+| 9b.11 | At the smallest size, which two icons could be swapped unnoticed? | `UI-GLYPH-011` |
+| 9b.12 | Any colour literal in the icon code? In greyscale, in each theme, is each state still told apart? | `UI-GLYPH-012`, `UI-COLOR-003` |
+| 9b.13 | Is each icon marked *none*, *mirrors* or *fixed* for direction? | `UI-GLYPH-013` |
+| 9b.14 | Any letter, word, hand or face that is not the concept itself? | `UI-GLYPH-014` |
+| 9b.15 | Could anything be deleted from an icon's source without changing a pixel? | `UI-GLYPH-015` |
+| 9b.16 | Which identifiers are verbs? Is the meaning recorded beside the name? | `UI-GLYPH-016` |
+
 ## 10. Accessibility
 
 | # | Question | Rule |
@@ -217,7 +241,7 @@ findings are usually the first thing an operator notices.
 
 ## 13. Anti-pattern sweep
 
-Scan `UI_ANTIPATTERNS.md` AP-01…AP-26. For each one present, state the
+Scan `UI_ANTIPATTERNS.md` AP-01…AP-30. For each one present, state the
 *condition* that makes it harmful here — or record it as acceptable with the
 reason. Presence alone is not a finding.
 
